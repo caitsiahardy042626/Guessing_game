@@ -1,12 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width = device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    
+    <header> 
+        <h1> GUESS A NUMBER</h1>
+    </header>
+    <div>
+         <div class="instruct-container">
+            <p> Guess a number between 1 and 100. enter your guess using the number pad below. You have 10 attempts to guess the correct number. Good luck!
+                <span id="hint"></span>
+            </p> 
+        </div>
+        <div class="num-pad-container"> 
+            <div class="answer-container"> </div>
+            <div class="num-button">1</div>
+            <div class="num-button">2</div>
+            <div class="num-button">3</div>
+            <div class="num-button">4</div>
+            <div class="num-button">5</div>
+            <div class="num-button">6</div>
+            <div class="num-button">7</div>
+            <div class="num-button">8</div>
+            <div class="num-button">9</div>
+            <div class="num-button">0</div>
+            <div class="num-button" id="submit-button">Submit</div>
+            <div class="num-button" id="clear-button">Clear</div>
+        </div>
+        <div class="prev-answer-container">
+            <ul class="prev-answer-list"> </ul>
+        </div>
+    </div>
+    <footer> copy right 2026</footer>
 </body>
-</html>
