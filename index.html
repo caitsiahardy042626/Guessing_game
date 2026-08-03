@@ -1,0 +1,49 @@
+<html lang="en">
+<!DOCTYPE html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width = device-width, initial-scale=1.0">
+        <title>Number Guessing Game</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="inputs.js" defer></script>
+    </head>
+    <body>
+        <header> 
+            <h1> GUESS A NUMBER</h1>
+        </header>
+        <div>
+            <div class="instruct-container">
+                <p> Guess a number between 1 and 100. enter your guess using the number pad below. You have 10 attempts to guess the correct number. Good luck!
+                    <span id="hint"></span>
+                </p> 
+            </div>
+        <div class="game-container">
+            <div class="num-pad-container" id="display"> 
+                <dialog id="result-dialog">
+                    <p id="result-message"></p>
+                    <button id="close-dialog">Close</button>
+                </dialog>
+                <div class="answer-container" > </div>
+                <div class="num-button">1</div>
+                <div class="num-button">2</div>
+                <div class="num-button">3</div>
+                <div class="num-button">4</div>
+                <div class="num-button">5</div>
+                <div class="num-button">6</div>
+                <div class="num-button">7</div>
+                <div class="num-button">8</div>
+                <div class="num-button">9</div>
+                <div class="num-button">0</div>
+                <div class="num-button" id="submit-button">Submit</div>
+                <div class="num-button" id="clear-button">Clear</div>
+            </div>
+            <div class="guess-history-container">
+            <data class="attempts-container">Attempts left: <span id="attempts-left">10</span></data>
+                <h3>Previous Guesses:</h3>
+                <ul class="prev-answer-list" id="guess-history"> </ul>
+            </div>
+        </div>
+        </div>
+        <footer> copy right 2026</footer>
+    </body>
+</html>

@@ -1,0 +1,65 @@
+let attemptsLeft = 10; //variable to store the number of attempts left
+//let secretNumber = Math.floor(Math.random() * 100) + 1; // Generate a random number between 1 and 100
+let secretNumber = 42; // Set the secret number to 42 for testing purposes
+let currentGuess = ''; //variable to store the user's guess input
+let guesses = []; //variable to store the previous guesses
+//storing the previous guesses in an array to display them later, serves as both a way to varify the submitted guesses are unique and to display them to the user
+function checkGuess(guess) {
+    // if else statement to check if the user's guess is correct, too high, or too low, and display the appropriate message in a dialog box
+    //dialog box will change to give hints to the user about ther guesses
+    if (guess === secretNumber) {
+        resultDialog.querySelector('#result-message').textContent = "You win!"; // adds custom message to the result dialog box when the user guesses the correct number
+        resultDialog.showModal(); // dialog box will pop up to display the result of the guess input, currently concole logging the result to check calculations, will be updated to display on the page in the next session
+        console.log("You win!"); //currently concole logging the result to check calculations, will be updated to display on the page in the next session
+    } else if (guesses.includes(guess)) {
+        resultDialog.querySelector('#result-message').textContent = "You already guessed that number!";
+        resultDialog.showModal();
+    } else if (guess < secretNumber) {
+        resultDialog.querySelector('#result-message').textContent = "Too low!";
+        resultDialog.showModal();
+    } else {
+        resultDialog.querySelector('#result-message').textContent = "Too high!";
+        resultDialog.showModal();
+    }
+}
+const display = document.getElementById('display'); // Get the display element for displaying the user's guess
+document.querySelectorAll('.num-button').forEach(button => { //select all number buttons and add event listeners 
+    button.addEventListener('click', () => { //types each number when button is clicked and updates the display
+        if(!isNaN(button.textContent)) { // Check if the button's text content is a number
+            currentGuess += button.textContent; // Append the clicked number to the current guess
+            display.querySelector('.answer-container').textContent = currentGuess; // Update the display with the most recent number typed
+        }
+    });
+});
+const clearButton = document.getElementById('clear-button'); // Get the clear button element by its ID "clear-button"
+clearButton.addEventListener('click', function() {
+    currentGuess = ''; // Clear the current guess when the clear button is clicked
+    display.querySelector('.answer-container').textContent = currentGuess;
+});
+const submitButton = document.getElementById('submit-button'); // Get the submit button element by its ID "submit-button"
+const prevGuessList = document.getElementById('guess-history'); // Get the previous guess list element by its ID "prev-guess-list"
+let resultDialog = document.getElementById('result-dialog'); // Get the result dialog element by its ID "result-dialog", used to display the response to guess inputs
+const closeDialogButton = document.getElementById('close-dialog'); // Get the close dialog button element by its ID "close-dialog"
+closeDialogButton.addEventListener('click', function() {
+    resultDialog.close(); //close pop up result dialog when the close button is clicked
+});
+submitButton.addEventListener('click', function() {
+    const guess = parseInt(currentGuess);
+    checkGuess(guess);
+    attemptsLeft--; // Decrease the number of attempts left by 1
+    document.getElementById('attempts-left').textContent = attemptsLeft;
+    guesses.push(guess); // Add the current guess to the guesses array
+    prevGuessList.innerHTML = ''; 
+    for (let i = 0; i < guesses.length; i++) {
+        prevGuessList.innerHTML += `<li>${guesses[i]}</li>`;
+    }
+    currentGuess = ''; // Clear the current guess when the submit button is clicked
+    display.querySelector('.answer-container').textContent = currentGuess; // Clear the display after submitting the guess
+
+});
+//goals for the next session: 
+// add a way to display the number of attempts left, subtract from the attempts left when a guess is submitted,
+// display feedback to the user when the guess is too high, too low, or correct, or a repeated guess, and display the previous guesses to the user.
+// write and complete check guess function, 
+// test the game functionality with cross checking inputs to answers, 
+// and add a way to reset the game.
