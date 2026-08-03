@@ -19,6 +19,10 @@
             </div>
         <div class="game-container">
             <div class="num-pad-container" id="display"> 
+                <dialog id="result-dialog">
+                    <p id="result-message"></p>
+                    <button id="close-dialog">Close</button>
+                </dialog>
                 <div class="answer-container" > </div>
                 <div class="num-button">1</div>
                 <div class="num-button">2</div>
@@ -34,10 +38,10 @@
                 <div class="num-button" id="clear-button">Clear</div>
             </div>
             <div class="guess-history-container">
-                <h3>Previous Guesses:</h3>
-                <ul id="guess-history"> </ul>
-            </div>
             <data class="attempts-container">Attempts left: <span id="attempts-left">10</span></data>
+                <h3>Previous Guesses:</h3>
+                <ul class="prev-answer-list" id="guess-history"> </ul>
+            </div>
         </div>
         </div>
         <footer> copy right 2026</footer>
