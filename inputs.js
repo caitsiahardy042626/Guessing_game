@@ -5,14 +5,14 @@ let currentGuess = ''; //variable to store the user's guess input
 let guesses = []; //storing the previous guesses in an array to display them later, serves as both a way to varify the submitted guesses are unique and to display them to the user
 let gameOver = false; //Boolean variable used to store the game over state
 // ids for the buttons and display elements are stored in variables to be used later in the code
+let attemptsDisplay = document.getElementById('attempts-left'); // Get the attempts left display element by its ID "attempts-left"
+let resultDialog = document.getElementById('result-dialog'); // Get the result dialog element by its ID "result-dialog", used to display the response to guess inputs
 const display = document.getElementById('display'); // Get the display element for displaying the user's guess
 const hintDisplay = document.getElementById('hint-display'); // Get the hint display element by its ID "hint-display"
 const prevGuessList = document.getElementById('guess-history'); // Get the previous guess list element by its ID "prev-guess-list"
 const answerdisplay = display.querySelector('.answer-container'); // Get the answer container element within the display
 const clearButton = document.getElementById('clear-button'); // Get the clear button element by its ID "clear-button"
 const submitButton = document.getElementById('submit-button'); // Get the submit button element by its ID "submit-button"
-const attemptsDisplay = document.getElementById('attempts-left'); // Get the attempts left display element by its ID "attempts-left"
-let resultDialog = document.getElementById('result-dialog'); // Get the result dialog element by its ID "result-dialog", used to display the response to guess inputs
 const closeDialogButton = document.getElementById('close-dialog'); // Get the close dialog button element by its ID "close-dialog"
 const restartButton = document.getElementById('restart-button'); // Get the restart button element by its ID "restart-button"
 
