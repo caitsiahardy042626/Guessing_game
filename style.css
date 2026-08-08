@@ -2,11 +2,17 @@ body {
             font-family: Arial, sans-serif;
             text-align: center;
             background-color: #f0f0f0;
+            /* background-color: rgb(48, 60, 75); */
+            /* color: #fff; */
             margin: 0;
             padding: 5% 10%;
         }
         header {
             padding: 20px 0;
+        }
+        h1 {
+            font-size: 4.5rem;
+            margin: 0;
         }
         .instruct-container {
             margin: 20px auto;
@@ -14,6 +20,7 @@ body {
             max-width: 600px;
         }
         .answer-container, .hint-display {
+            /* border: rgba(130, 245, 255, 0.8) solid 3px; */
             border: #333 solid 3px;
             padding: 20px;
             margin: 20px auto;

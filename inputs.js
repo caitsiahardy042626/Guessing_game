@@ -1,6 +1,6 @@
 let attemptsLeft = 10; //variable to store the number of attempts left
-//let secretNumber = Math.floor(Math.random() * 100) + 1; // Generate a random number between 1 and 100
-let secretNumber = 42; // Set the secret number to 42 for testing purposes
+let secretNumber = Math.floor(Math.random() * 100) + 1; // Generate a random number between 1 and 100
+//let secretNumber = 42; // Set the secret number to 42 for testing purposes
 let currentGuess = ''; //variable to store the user's guess input
 let guesses = []; //storing the previous guesses in an array to display them later, serves as both a way to varify the submitted guesses are unique and to display them to the user
 let gameOver = false; //Boolean variable used to store the game over state
@@ -39,12 +39,15 @@ function updateHints(guess) {
 }
 function attemptsUpdate() {
     if (attemptsLeft <= 0) {
-        resultDialog.querySelector('#result-message').textContent = "Game Over! You've run out of attempts.";
+        //adds a custom message to the result dialog box when the user runs out of attempts, and displays the secret number
+        //shows the secret number to varify that the number is being randomized correctly
+        resultDialog.querySelector('#result-message').textContent = "Game Over! You've run out of attempts. The secret number was " + secretNumber + "."; // adds custom
         resultDialog.showModal();
         gameOver = true; // Set the game over flag to true
     }   
     else {
         attemptsLeft--; // Decrease the number of attempts left by 1
+        attemptsDisplay.textContent = attemptsLeft; // Update the display with the new number of attempts left
     }
 }
 function resetGame() {
@@ -82,9 +85,10 @@ submitButton.addEventListener('click', function() {
         return;
     }
     const guess = parseInt(currentGuess);
+    console.log(secretNumber); // Log the secret number to the console for testing purposes
     checkGuess(guess); // Call the checkGuess function to check the user's guess against the secret number
     updateHints(guess); // Call the updateHints function to provide feedback on the user's guess
-    attemptsUpdate(); // Call the attemptsUpdate function to update the number of attempts left
+    attemptsUpdate(attemptsLeft); // Call the attemptsUpdate function to update the number of attempts left
     guesses.push(guess); // Add the current guess to the guesses array
     prevGuessList.innerHTML = ''; 
     for (let i = 0; i < guesses.length; i++) {
