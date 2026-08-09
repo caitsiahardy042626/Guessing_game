@@ -13,39 +13,44 @@
         </header>
         <div>
             <div class="instruct-container">
-                <p> Guess a number between 1 and 100. enter your guess using the number pad below. You have 10 attempts to guess the correct number. Good luck!
-                    <span id="hint"></span>
+                <p> Guess the secret number. <br>
+                    choose a number between 1 and 100.<br>
+                    you have 10 attempts to guess correctly.
                 </p> 
             </div>
-        <div class="game-container">
-            <dialog id="result-dialog">
+        <main class="game-container">
+            <dialog id="result-dialog" class="result-container">
                     <p id="result-message"></p>
                     <button id="close-dialog">Close</button>
                     <button id="restart-button">Restart</button>
                 </dialog>
             <div class="num-pad-container" id="display"> 
                 <div class="hint-display" id="hint-display"> </div>
-                <div class="answer-container" > </div>
-                <div class="num-button">1</div>
-                <div class="num-button">2</div>
-                <div class="num-button">3</div>
-                <div class="num-button">4</div>
-                <div class="num-button">5</div>
-                <div class="num-button">6</div>
-                <div class="num-button">7</div>
-                <div class="num-button">8</div>
-                <div class="num-button">9</div>
-                <div class="num-button">0</div>
-                <div class="num-button" id="submit-button">Submit</div>
-                <div class="num-button" id="clear-button">Clear</div>
+                <p class="label">your guess:</p>
+                <div class="answer-container" >
+                     </div>
+                <button class="num-button">1</button>
+                <button class="num-button">2</button>
+                <button class="num-button">3</button>
+                <button class="num-button">4</button>
+                <button class="num-button">5</button>
+                <button class="num-button">6</button>
+                <button class="num-button">7</button>
+                <button class="num-button">8</button>
+                <button class="num-button">9</button>
+                <button class="num-button">0</button>
+                <button class="num-button" id="submit-button">Submit</button>
+                <button class="num-button" id="clear-button">Clear</button>
             </div>
             <div class="guess-history-container">
-            <data class="attempts-container">Attempts left: <span id="attempts-left">10</span></data>
+            <div class="attempts-container">Attempts left: 
+                <span id="attempts-left">10</span>
+            </div>
                 <h3>Previous Guesses:</h3>
                 <ul class="prev-answer-list" id="guess-history"> </ul>
             </div>
         </div>
-        </div>
+        </main>
         <footer> copy right 2026</footer>
     </body>
 </html>
