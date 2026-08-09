@@ -1,12 +1,18 @@
 body {
             font-family: Arial, sans-serif;
             text-align: center;
-            background-color: #f0f0f0;
+            color: whitesmoke;
+            /* background-color: #f0f0f0; */
+            background-color: rgb(64, 80, 96); 
+            background-image: linear-gradient(rgb(48, 48, 64), rgb(64, 80, 96));
             margin: 0;
             padding: 5% 10%;
         }
         header {
             padding: 20px 0;
+        }
+        h1{
+            font-size: 4.5rem;
         }
         .instruct-container {
             margin: 20px auto;
@@ -14,7 +20,10 @@ body {
             max-width: 600px;
         }
         .answer-container, .hint-display {
-            border: #333 solid 3px;
+            border: #aaa solid 3px;
+            border-radius: 10px;
+            background-color: whitesmoke;
+            color:#333;
             padding: 20px;
             margin: 20px auto;
             width: 80%;
@@ -37,7 +46,10 @@ body {
             margin-top: 20px;
         }
         .num-pad-container, .guess-history-container{
-            border: #333 solid 3px;
+            /*border: #333 solid 3px;*/
+            background-color: rgb(48, 48, 64);
+            border: rgb(160, 240, 240) solid 3px;
+            border-radius: 16px;
             justify-content: center;
             margin-top: 20px;
             padding: 20px;
@@ -59,12 +71,11 @@ body {
             cursor: pointer;
         }
         .num-button:hover {
-            border: solid 1px #333;
+            color: rgb(160, 240, 240);
+            background-color: rgb(64, 80, 96);
+            border: solid 3px rgb(160, 240, 240);
+            border-radius: 16px;
         }
-        .num-button:enabled{
-            background-color: #878787;
-        }
-
         .prev-answer-list {
             list-style-type: none;
             padding: 0;
@@ -74,5 +85,6 @@ body {
             position: fixed;
             width: 100%;
             bottom: 0;
+            background-color: rgb(32, 48, 64);
         }
     

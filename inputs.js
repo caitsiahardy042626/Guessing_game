@@ -102,3 +102,4 @@ submitButton.addEventListener('click', function() {
 // test the game functionality with cross checking inputs to answers, 
 // provide an option to restart the game when the user wins or runs out of attempts,
 // and add a way to reset the game.
+// don't display Nan when the user has submited a blank answer, instead say "please enter a number"
