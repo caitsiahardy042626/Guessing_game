@@ -1,6 +1,5 @@
 let attemptsLeft = 10; //variable to store the number of attempts left
-//let secretNumber = Math.floor(Math.random() * 100) + 1; // Generate a random number between 1 and 100
-let secretNumber = 42; // Set the secret number to 42 for testing purposes
+let secretNumber = Math.floor(Math.random() * 100) + 1; // Generate a random number between 1 and 100
 let currentGuess = ''; //variable to store the user's guess input
 let guesses = []; //storing the previous guesses in an array to display them later, serves as both a way to varify the submitted guesses are unique and to display them to the user
 let gameOver = false; //Boolean variable used to store the game over state
@@ -24,6 +23,7 @@ function checkGuess(guess) {
         correctGuess(); // Call the correctGuess function to provide feedback for a correct guess
         hintDisplay.textContent = "you win!";
         resultDialog.querySelector('#result-message').textContent = "Congratulations! You guessed the correct number!"; // adds custom message to the result dialog box when the user guesses the correct number
+        //resultDialog.querySelector('.result-container').classList.add('correct'); // Change the container's color to green for the win message
         resultDialog.showModal(); // dialog box will pop up to display the result of the guess input, currently concole logging the result to check calculations, will be updated to display on the page in the next session
         console.log("You win!"); //currently concole logging the result to check calculations, will be updated to display on the page in the next session
         gameOver = true; // Set the game over flag to true
@@ -46,7 +46,10 @@ function checkGuess(guess) {
 function attemptsUpdate() {
     if (attemptsLeft <= 0) {
         resultDialog.querySelector('#result-message').textContent = "Game Over! You've run out of attempts.";
+        resultDialog.querySelector('.result-container').classList.add('wrong'); // Change the container's color to red for the game over message
+        hintDisplay.querySelector('.hint-display').classList.add('wrong'); // Change the container's color to red for the game over message
         resultDialog.showModal();
+        incorrectGuess(); // Call the incorrectGuess function to provide feedback for running out of attempts
         gameOver = true; // Set the game over flag to true
     }   
     else {
@@ -63,12 +66,15 @@ function updateGuessHistory(guess, guesses) {
 }
 function incorrectGuess() {
         display.querySelector('.answer-container').classList.add('wrong');
+        display.querySelector('.hint-display').classList.add('wrong');
         setTimeout(() => {
             display.querySelector('.answer-container').classList.remove('wrong');
+            display.querySelector('.hint-display').classList.remove('wrong');
         }, 300);
 }
 function correctGuess() {
         display.querySelector('.answer-container').classList.add('correct');
+        display.querySelector('.hint-display').classList.add('correct');
 }
 document.querySelectorAll('.num-button').forEach(button => { //select all number buttons and add event listeners 
     button.addEventListener('click', () => { //types each number when button is clicked and updates the display
@@ -79,12 +85,11 @@ document.querySelectorAll('.num-button').forEach(button => { //select all number
     });
 });
 clearButton.addEventListener('click', function() {
+    if (gameOver) {
+        restartButton.click(); // Restart the game if it's over when the clear button is clicked
+    }
     currentGuess = ''; // Clear the current guess when the clear button is clicked
     display.querySelector('.answer-container').textContent = currentGuess;
-});
-closeDialogButton.addEventListener('click', function() {
-    resultDialog.close(); //close pop up result dialog when the close button is clicked
-    display.querySelector('.answer-container').classList.remove('correct'); // Clear the display after closing the dialog
 });
 restartButton.addEventListener('click', function() {
     // Reset the game state, guess list is cleared, attempts left is reset to 10, and the game over flag is set to false
@@ -97,6 +102,8 @@ restartButton.addEventListener('click', function() {
     document.getElementById('attempts-left').textContent = attemptsLeft;
     prevGuessList.innerHTML = '';
     hintDisplay.textContent = '';
+    secretNumber = Math.floor(Math.random() * 100) + 1; // Generate a random number between 1 and 100
+
     // Close the result dialog
     resultDialog.close();
 });

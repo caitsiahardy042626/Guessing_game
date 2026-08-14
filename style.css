@@ -1,7 +1,7 @@
 body {
-     font-family: Arial, sans-serif;
-    text-align: center;
-    color: whitesmoke;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: whitesmoke;
         /* background-color: #f0f0f0; */
         background-color: rgb(64, 80, 96); 
         background-image: linear-gradient(rgb(48, 48, 64), rgb(64, 80, 96));
@@ -41,12 +41,12 @@ body {
         max-width: 400px;
     }
     .answer-container{
-        height: 80px;
+        height: 50px;
         font-size: 48px;
     }
     .hint-display {
          font-size: 18px;
-        height: 30px;
+        height: 20px;
     }
     @keyframes wrongGuess {/*animation for wrong guess, shakes the box left and right */
         0% { transform: translateX(0); }
@@ -90,40 +90,42 @@ body {
         display: block;
     }
 
-    .num-pad-container, .guess-history-container{
+    .display-container, .guess-history-container{
         /*border: #333 solid 3px;*/
         background-color: rgb(48, 48, 64);
         border: rgb(160, 240, 240) solid 3px;
+        box-shadow: 0px 10px 12px rgba(160, 240, 240, 0.5); /* Add a subtle drop shadow for depth */
         border-radius: 16px;
         justify-content: center;
         margin-top: 20px;
-        padding: 20px;
+        padding: 20px; 
     }
     .result-container{
         border: rgb(160, 240, 240) solid 3px;
         border-radius: 16px;
         background-color: rgb(48, 48, 64);
         color: whitesmoke;
-        padding: 20px;
+        padding: 15px;
         width: 80%;
         max-width: 400px;
         min-height: 150px;
     }
+
     .num-pad-container{
-        display: flex;
-        flex-wrap: wrap;
-        max-width: 480px;
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        grid-gap: 5px;
+        max-width: 400px;
         min-width: 200px;
-        box-shadow: 0px 10px 12px rgba(160, 240, 240, 0.5); /* Add a subtle drop shadow for depth */
     }
     .guess-history-container{
         max-width: 480px;
         min-width: 200px;
     }
     .num-button {
-        padding: 20px 45px;
+        padding: 15px 20px;
         margin: 5px;
-        font-size: 36px;
+        font-size: 24px;
         cursor: pointer;
         background-color: rgb(48, 48, 64);
         color: whitesmoke;
