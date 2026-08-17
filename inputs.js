@@ -10,10 +10,10 @@ const prevGuessList = document.getElementById('guess-history'); // Get the previ
 
 const clearButton = document.getElementById('clear-button'); // Get the clear button element by its ID "clear-button"
 const submitButton = document.getElementById('submit-button'); // Get the submit button element by its ID "submit-button"
-
 let resultDialog = document.getElementById('result-dialog'); // Get the result dialog element by its ID "result-dialog", used to display the response to guess inputs
 const closeDialogButton = document.getElementById('close-dialog'); // Get the close dialog button element by its ID "close-dialog"
 const restartButton = document.getElementById('restart-button'); // Get the restart button element by its ID "restart-button"
+const attemptCounter = document.getElementById('attempts-left');
 
 //function to check the user's guess against the secret number
 function checkGuess(guess) {
@@ -30,13 +30,13 @@ function checkGuess(guess) {
     } else if (guesses.includes(guess)) {
         hintDisplay.textContent = "You already guessed that number!";
         incorrectGuess(); // Call the incorrectGuess function to provide feedback for a repeated guess
-    } else if (guess < secretNumber) {
-        hintDisplay.textContent = "Too low!";
-        incorrectGuess(); // Call the incorrectGuess function to provide feedback for a low guess
     }else if (guess < 1 || guess > 100) {
         hintDisplay.textContent = "Please enter a number between 1 and 100!";
         incorrectGuess(); // Call the incorrectGuess function to provide feedback for an out-of-range guess
-    } 
+    }  else if (guess < secretNumber) {
+        hintDisplay.textContent = "Too low!";
+        incorrectGuess(); // Call the incorrectGuess function to provide feedback for a low guess
+    }
     else {
         hintDisplay.textContent = "Too high!";
         incorrectGuess(); // Call the incorrectGuess function to provide feedback for a high guess  
@@ -44,25 +44,42 @@ function checkGuess(guess) {
 
 }
 function attemptsUpdate() {
+    attemptsLeft--;
+    attemptCounter.textContent = attemptsLeft;
+
     if (attemptsLeft <= 0) {
-        resultDialog.querySelector('#result-message').textContent = "Game Over! You've run out of attempts.";
+        // game over stuff
+        resultDialog.querySelector('#result-message').textContent =
+            "Game Over! You've run out of attempts.";
         resultDialog.querySelector('.result-container').classList.add('wrong'); // Change the container's color to red for the game over message
-        hintDisplay.querySelector('.hint-display').classList.add('wrong'); // Change the container's color to red for the game over message
-        resultDialog.showModal();
+        resultDialog.showModal(); // Show the result dialog to inform the user that the game is over
         incorrectGuess(); // Call the incorrectGuess function to provide feedback for running out of attempts
         gameOver = true; // Set the game over flag to true
-    }   
-    else {
-        attemptsLeft--; // Decrease the number of attempts left by 1
-        document.getElementById('attempts-left').textContent = attemptsLeft;
-    }
-}
+    }  }
 function updateGuessHistory(guess, guesses) {
     guesses.push(guess); // Add the current guess to the guesses array
     prevGuessList.innerHTML = ''; //updates the dom with then new guess history, clears the previous list and adds the new guess to the list
     for (let i = 0; i < guesses.length; i++) {
         prevGuessList.innerHTML += `<li>${guesses[i]}</li>`;
     }
+}
+function resetGame() {
+    // Reset game variables
+    attemptsLeft = 10;
+    currentGuess = '';
+    guesses = [];
+    gameOver = false;
+    // Generate a new secret number
+    secretNumber = Math.floor(Math.random() * 100) + 1;
+    // Reset the display
+    display.querySelector('.answer-container').textContent = '';
+    hintDisplay.textContent = '';
+    // Reset attempts counter
+    attemptCounter.textContent = attemptsLeft;
+    // Clear previous guesses
+    prevGuessList.innerHTML = '';
+    // Close the result dialog
+    resultDialog.close();
 }
 function incorrectGuess() {
         display.querySelector('.answer-container').classList.add('wrong');
@@ -92,26 +109,15 @@ clearButton.addEventListener('click', function() {
     display.querySelector('.answer-container').textContent = currentGuess;
 });
 restartButton.addEventListener('click', function() {
+    resetGame();
     // Reset the game state, guess list is cleared, attempts left is reset to 10, and the game over flag is set to false
-    currentGuess = '';
-    attemptsLeft = 10;
-    guesses = [];
-    gameOver = false;
-    // Clear the display and guess history
-    display.querySelector('.answer-container').textContent = currentGuess;
-    document.getElementById('attempts-left').textContent = attemptsLeft;
-    prevGuessList.innerHTML = '';
-    hintDisplay.textContent = '';
-    secretNumber = Math.floor(Math.random() * 100) + 1; // Generate a random number between 1 and 100
-
-    // Close the result dialog
-    resultDialog.close();
+ 
 });
 submitButton.addEventListener('click', function() {
     if (gameOver) {
         return;
     }
-        if (currentGuess === '') {
+    if (currentGuess === '') {
             hintDisplay.textContent = "Please enter a number!";
             incorrectGuess();
         return;
